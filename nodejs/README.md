@@ -9,6 +9,7 @@
 | path/path.js / path/path.md | Node.js 内置 `path` 模块，处理和转换文件路径 | [path/path.md](./path/path.md) |
 | fs/fs.js / fs/fs.md | Node.js 内置 `fs` 模块（11 个 demo 函数版），文件系统读写与目录管理 | [fs/fs.md](./fs/fs.md) |
 | url/url.js / url/url.md | Node.js `url` 模块 + WHATWG URL / URLSearchParams，含 pathToFileURL / canParse | [url/url.md](./url/url.md) |
+| os/os.js / os/os.md | Node.js `os` 模块，平台/内存/CPU/网卡/用户信息等系统查询 | [os/os.md](./os/os.md) |
 
 ## 结构约定
 
