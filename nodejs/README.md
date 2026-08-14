@@ -1,0 +1,23 @@
+# Node.js 学习笔记目录
+
+本目录用于记录 Node.js 学习笔记，按模块整理。所有 JS 示例均采用 ESM 规范（`import` 而非 `require`）。
+
+## 目录
+
+| 文件 | 说明 | 链接 |
+| --- | --- | --- |
+| path/path.js / path/path.md | Node.js 内置 `path` 模块，处理和转换文件路径 | [path/path.md](./path/path.md) |
+| fs/fs.js / fs/fs.md | Node.js 内置 `fs` 模块（11 个 demo 函数版），文件系统读写与目录管理 | [fs/fs.md](./fs/fs.md) |
+| url/url.js / url/url.md | Node.js `url` 模块 + WHATWG URL / URLSearchParams，含 pathToFileURL / canParse | [url/url.md](./url/url.md) |
+
+## 结构约定
+
+每个 JS 示例都配有**同名 Markdown**：
+
+- JS 文件：带中文注释的可运行代码，按 demo 函数拆分
+- MD 文件：对应 JS 的模块引入、API 表格、运行方式等说明
+- 模块引入统一为 ESM：`import ... from "node:xxx"`，并通过 `fileURLToPath(import.meta.url)` 构造 `__filename` / `__dirname`
+
+## 持续更新中
+
+后续新增的模块笔记会同步维护到本目录。
