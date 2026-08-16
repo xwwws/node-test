@@ -12,6 +12,8 @@
 | os/os.js / os/os.md | Node.js `os` 模块，平台/内存/CPU/网卡/用户信息等系统查询 | [os/os.md](./os/os.md) |
 | process/process.js / process/process.md | Node.js 全局 `process` 对象（PID/env/argv/memoryUsage/事件/stdio 等） | [process/process.md](./process/process.md) |
 | child_process/child_process.js / child_process/child_process.md | Node.js `child_process`（exec / execFile / spawn / fork），含跨平台与 IPC 通信 | [child_process/child_process.md](./child_process/child_process.md) |
+| ffmpeg/ffmpeg.js / ffmpeg/ffmpeg.md | 通过 child_process 调用系统 ffmpeg：版本检查/转码/截图/ffprobe/进度/管道（纯内置，无 npm 依赖） | [ffmpeg/ffmpeg.md](./ffmpeg/ffmpeg.md) |
+| events/events.js / events/events.md | Node.js `events` 核心类 EventEmitter：on/emit/once/error/maxListeners/once Promise/异步迭代 | [events/events.md](./events/events.md) |
 
 ## 结构约定
 
