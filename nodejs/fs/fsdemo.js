@@ -1,35 +1,117 @@
-// 引入 Node.js 内置 fs 模块，用于文件系统读写操作
-import fs from "node:fs";
-// 引入 path 模块，用于拼接路径
-import path from "node:path";
-// 引入 fileURLToPath，用于把 import.meta.url 转换为本地文件路径
-import { fileURLToPath } from "node:url";
+import fsp from "node:fs/promises"
+import fs from "node:fs"
+import path from "node:path"
+import { exec, spawnSync } from"node:child_process"
 
-// ESM 中不存在全局变量 __filename，通过 import.meta.url 还原
-const __filename = fileURLToPath(import.meta.url);
-// ESM 中不存在全局变量 __dirname，基于 __filename 计算
-const __dirname = path.dirname(__filename);
+const readFilePah = path.join(path.dirname(import.meta.filename), 'files', "诗词合集.txt")
+const readLargeFilePah = path.join(path.dirname(import.meta.filename), 'files', "诗词合集_500MB.txt")
+const fsReadFile = () => {
+  fs.readFile(readFilePah,{
+    encoding: 'utf-8',
+    flag:'r',
+  },(err, data) => {
+    if(err) {
+      throw  err
+    }
+    console.log(data.toString());
+  })
+}
+// fsReadFile（）
+const fspReadFile = async () => {
+  const data = await fsp.readFile(readFilePah)
+  console.log(String(data));
+}
 
-// 当前文件所在目录地址   将后面的操作都放在当前文件夹下进行
-// path.resolve() 无参数时等价于 process.cwd()
-const curDir = path.resolve();
-/**
- * 创建文件
- * @param fileName {string} 文件名
- * @param content {string} 写入文件的内容
- */
-const createFile = (fileName, content) => {
-  fs.writeFile(
-    path.join(curDir, fileName),
-    content,
-    () => {}
-  );
-  console.log(`${fileName} 创建成功`);
-};
+// fspReadFile()
 
 
-const deleteFile = (filePath) => {
 
-};
-createFile('index.txt',  '');
-console.log(123);
+const readStreamFn = () =>{
+  const readStream = fs.createReadStream(readLargeFilePah, {
+    encoding: 'utf-8',
+    highWaterMark: 1024,
+  })
+  let count = 0
+  readStream.on("data", {
+
+  },chunk => {
+    console.log(chunk);
+  })
+  readStream.on("end", () => {
+    console.log("Read completed");
+  })
+}
+// readStreamFn()
+
+
+
+const fsWrite = (content) => {
+  // fs.writeFile(readFilePah, content, {
+  //   encoding: 'utf-8',
+  //   flag: 'w',
+  // }, (err) => {
+  //   if (err) {
+  //     throw err
+  //   }
+  //   console.log('Write completed');
+  // })
+
+}
+// fsWrite()
+
+
+const mkdir = () => {
+  // fs.mkdir(path.join(path.dirname(import.meta.filename), 'files', 'test'), (err) => {
+  //   if (err) {
+  //   }
+  //   console.log('Directory created');
+  // })
+  fs.mkdir('./test1/wz/wz1/wz2', (err) => {
+    if (err) {
+      // throw err
+    }
+    console.log('Director222y created');
+  })
+}
+mkdir()
+const touchFile = () => {
+  console.log(path.join(path.dirname(`./test1/wz/wz1/wz2`), 'files', 'test', 'test2.txt'));
+  fs.writeFile(path.join(path.dirname(`./test1/wz/wz1/wz2`), 'files', 'test', 'test2.txt'), '', (err) => {
+    if (err) {
+      // throw err
+    }
+    console.log('File created');
+  })
+}
+touchFile()
+const fsAppend = (content) => {
+  fs.appendFile(readFilePah, content,  (err) => {
+    if (err) {
+      throw err
+    }
+    console.log('Append completed');
+  })
+}
+// fsAppend(`
+// <body>
+//   <h1>asdfasdf</h1>
+//   <div></div>
+//   <div>
+//     <p>asdfasdf</p>
+//   </div>
+//
+// </body>
+// `)
+
+const writeStream = () => {
+  const writeStream = fs.createWriteStream(readFilePah, {
+    flags:'a'
+  })
+  writeStream.write('Hello, world!\n')
+  writeStream.write('This is a test.\n')
+  writeStream.end()
+  writeStream.on('finish', () => {
+    console.log('Write completed');
+  })
+}
+writeStream()
