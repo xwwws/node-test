@@ -1,14 +1,5 @@
 import * as crypto from "node:crypto";
-const algorithmList = [
-  'aes-256-cbc',
-  'aes-256-gcm',
-  'aes-256-ctr',
-  'aes-256-cfb',
-  'aes-256-ofb',
-  'aes-256-ecb',
-  'aes-256-cbc-hmac-sha256',
-  'aes-256-ctr-hmac-sha256',
-]
+
 const algorithm =  'aes-256-cbc'
 
 const key = Buffer.from(crypto.randomBytes(32))
@@ -49,7 +40,9 @@ const decrypt = (text) => {
  * 私钥只有管理员可以拥有 不能公开
  * 公钥可以对外公开
  */
-
+/**
+ * 生成公钥和私钥
+ */
 const {
   privateKey,
   publicKey,
@@ -65,9 +58,16 @@ const {
 
 
 
+const encrypted = (text) => {
+  return crypto.publicEncrypt(publicKey, Buffer.from(text)).toString("hex")
+}
+
+const decrypted = (text) => {
+  return crypto.privateDecrypt(privateKey, Buffer.from(text, "hex")).toString("utf8")
+}
 
 
-
-
-const encryptedText = crypto.publicEncrypt(publicKey, Buffer.from('wz'))
+const encryptedText = encrypted('wz')
+console.log(  encryptedText);
+console.log(decrypted(encryptedText));
 
