@@ -1,0 +1,18 @@
+###
+POST http://localhost:9800/user HTTP/1.1
+Content-Type: application/json
+
+{
+  "name": "John",
+  "age": 30
+}
+
+
+###  get
+GET http://localhost:9800/user HTTP/1.1
+
+
+
+
+###
+

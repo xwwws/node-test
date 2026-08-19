@@ -4,6 +4,9 @@ import { LoggerMiddleware } from "./middleware/logMiddleware.js";
 import UserRouter from "./src/user/UserController.js";
 
 const app = express();
+// 解析 POST 请求体参数
+app.use(express.json())
+app.use(express.urlencoded({ extended: true }))
 app.use(LoggerMiddleware);
 app.use(CorsMiddleware)
 
