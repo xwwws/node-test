@@ -19,6 +19,8 @@
   "homepage": "https://github.com/xwwws/node-test#readme",
   "description": "",
   "dependencies": {
-    "@types/node": "^26.2.0"
+    "@types/node": "^26.2.0",
+    "express": "^5.2.1",
+    "log4js": "^6.9.1"
   }
 }
