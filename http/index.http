@@ -1,10 +1,35 @@
+### 删除用户
+DELETE http://localhost:9800/user/9 HTTP/1.1
+
+### 修改用户
+PUT http://localhost:9800/user/update/10 HTTP/1.1
+Content-Type: application/json
+
+{
+  "name": "陆孟尧1",
+  "age": 30,
+  "sex": 1,
+  "address": "北京"
+}
+### 创建用户
+POST http://localhost:9800/user HTTP/1.1
+Content-Type: application/json
+
+{
+  "name": "lumengyao",
+  "age": 18,
+  "sex": 1,
+  "address": "string"
+}
+
+
+
+###  获取单个用户
+GET http://localhost:9800/user/7 HTTP/1.1
+
 
 
 ###  获取user列表
 GET http://localhost:9800/user HTTP/1.1
 
-
-
-
-###
 
