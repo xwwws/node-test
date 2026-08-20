@@ -1,7 +1,7 @@
 import express from 'express';
 import { CorsMiddleware } from "./middleware/CorsMiddleware.js";
 import { LoggerMiddleware } from "./middleware/logMiddleware.js";
-import UserRouter from "./src/user/UserController.js";
+import UserRouter from "./src/user/user.controller.js";
 
 const app = express();
 // 解析 POST 请求体参数

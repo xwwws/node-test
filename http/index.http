@@ -1,0 +1,10 @@
+
+
+###  获取user列表
+GET http://localhost:9800/user HTTP/1.1
+
+
+
+
+###
+

@@ -12,3 +12,18 @@ export const getDBConfigInfo = () => {
   return load(db_yaml);
 };
 
+let db = null;
+export const generateDB = async () => {
+  if (db) {
+    return db;
+  }
+  const dbConfig = getDBConfigInfo().db;
+  db = await mysql2.createConnection({
+    host: dbConfig.host,
+    user: dbConfig.user,
+    password: dbConfig.password,
+    database: dbConfig.database,
+    port: dbConfig.port,
+  });
+  return db;
+};

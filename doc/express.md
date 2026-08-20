@@ -1,6 +1,6 @@
 # Express 常用用法
 
-本文档汇总 Express 5（`express@^5.2.1`）日常开发最常用的写法，对照本项目 [app.js](../app.js) / [src/user/UserController.js](../src/user/UserController.js) / [middleware](../middleware) 阅读。
+本文档汇总 Express 5（`express@^5.2.1`）日常开发最常用的写法，对照本项目 [app.js](../app.js) / [src/user/user.controller.js](../src/user/user.controller.js) / [middleware](../middleware) 阅读。
 全文使用 ESM 规范（`import` 而非 `require`），与 `package.json` 中 `"type": "module"` 保持一致。
 
 ## 目录
@@ -145,10 +145,10 @@ app.post("/user", (req, res) => {
 
 ## Router 模块化路由
 
-将路由拆分到多个文件，避免 `app.js` 膨胀。本项目 [src/user/UserController.js](../src/user/UserController.js) 就是这种结构：
+将路由拆分到多个文件，避免 `app.js` 膨胀。本项目 [src/user/user.controller.js](../src/user/user.controller.js) 就是这种结构：
 
 ```js
-// src/user/UserController.js
+// src/user/user.controller.js
 import express from "express";
 
 const UserRouter = express.Router();
@@ -168,7 +168,7 @@ export default UserRouter;
 
 ```js
 // app.js
-import UserRouter from "./src/user/UserController.js";
+import UserRouter from "./src/user/user.controller.js";
 app.use("/user", UserRouter); // 挂载
 ```
 

@@ -1,20 +1,15 @@
 import express from "express";
 import mysql2 from 'mysql2/promise'
-import fs from "node:fs";
-import { getDBConfigInfo } from "./utils/databaseInfo.js";
+import UserRouter from "./src/user/user.controller.js";
+import { generateDB, getDBConfigInfo } from "./utils/db.config.js";
 const dbConfig = getDBConfigInfo().db
-const sql = await mysql2.createConnection({
-  host: dbConfig.host,
-  user: dbConfig.user,
-  password: dbConfig.password,
-  database: dbConfig.database,
-  port: dbConfig.port
-})
+const sql = await generateDB()
 const app = express();
-app.get("/", async (req, res) => {
-  const [rows, fields] = await sql.query("SELECT 1 + 1 AS solution");
-  res.send(rows[0].solution);
-});
+app.use('/user', UserRouter)
+// app.get("/", async (req, res) => {
+//   const [data] = await sql.query(`select * from user`);
+//   res.send(data);
+// });
 
 
 app.listen(9800, () => {
