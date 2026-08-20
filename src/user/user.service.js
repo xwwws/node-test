@@ -1,10 +1,11 @@
-import { generateDB } from "../../utils/db.config.js";
+import { ConfigDb } from "../../utils/config.db.js";
+
 
 /**
  * 获取所有用户数据
  */
 export const getUserALL = async () => {
-  const db = await generateDB();
+  const db = await ConfigDb.generateDB();
   const [ data ] = await db.query(`
       select id,
              name,
@@ -26,7 +27,7 @@ export const getUserALL = async () => {
  * @returns {Promise<*>}
  */
 export const getUserByID = async (id) => {
-  const db = await generateDB();
+  const db = await ConfigDb.generateDB();
   const [ data ] = await db.query(`
       select *
       from user
@@ -45,7 +46,7 @@ export const getUserByID = async (id) => {
  * @returns {Promise<{userId: number}>}
  */
 export const createUser = async (userInfo) => {
-  const db = await generateDB();
+  const db = await ConfigDb.generateDB();
   const [ data ] = await db.query(`
       insert into user (name, age, sex, address)
       values (?, ?, ?, ?)
@@ -64,7 +65,7 @@ export const createUser = async (userInfo) => {
  * @returns {Promise<{userId: number}>}
  */
 export const updateUser = async (id, userInfo) => {
-  const db = await generateDB();
+  const db = await ConfigDb.generateDB();
   await db.query(`
       update user set name = ?, age = ?, sex = ?, address = ?
       where id = ?
@@ -78,7 +79,7 @@ export const updateUser = async (id, userInfo) => {
  */
 
 export const deleteUser = async (id) => {
-  const db = await generateDB();
+  const db = await ConfigDb.generateDB();
   await db.query(`
       delete from user
       where id = ?
